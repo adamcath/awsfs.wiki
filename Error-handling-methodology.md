@@ -15,8 +15,8 @@ The FUSE entrypoints are more interesting. If you let an exception bubble out of
 
 Conventions for log level:
 
-1. CRITICAL/FATAL: The next line of code is `os.abort()`.
-1. ERROR: There is a bug in awsfs itself, but not worth crashing for.
-1. WARNING: The user needs to know there may be a problem with their configuration which may be actionable.
-1. INFO: An operation failed and the log message may help the user understand why.
-1. DEBUG: An operation failed, there's little chance that a user cares or wants to know why, but developers might care for debugging purposes.
+1. `CRITICAL/FATAL`: The next line of code is `os.abort()`.
+1. `ERROR`: There is a bug in awsfs itself, but not worth crashing for.
+1. `WARNING`: The user needs to know there may be a problem with their configuration which may be actionable.
+1. `INFO`: An operation failed and the log message may help the user understand why.
+1. `DEBUG`: An operation failed, there's little chance that a user cares or wants to know why, but developers might care for debugging purposes.
