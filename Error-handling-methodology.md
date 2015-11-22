@@ -1,7 +1,7 @@
 The main entry points to awsfs are:
 
 1. The CLI command `awsfs`.
-2. The upcalls from the kernel, to FUSE (the userland filesystem driver) to awsfs.
+2. The upcalls from the kernel, to FUSE (the userland filesystem driver), to awsfs.
 
 Error handling in the CLI is straightforward and follows CLI conventions: log errors to stderr and return non-zero. Fail early so the user knows what's going on.
 
