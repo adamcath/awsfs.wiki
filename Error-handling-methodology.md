@@ -3,7 +3,7 @@ The main entry points to awsfs are:
 1. The CLI command `awsfs`.
 2. The upcalls from the kernel, to FUSE (the userland filesystem driver), to awsfs.
 
-Error handling in the CLI is straightforward and follows CLI conventions: log errors to stderr and return non-zero. Fail early so the user knows what's going on.
+Error handling in the CLI is straightforwards: log errors to stderr and return non-zero. Fail early so the user knows what's going on.
 
 The FUSE entrypoints are more interesting. If you let an exception bubble out of your `Operations` methods, the filesystem call will return zero with no results. I suspect this can lead to downstream memory errors, as the caller thinks the function succeeded but we never actually populated any results. In any case, that's bad. So here are the rules:
 
