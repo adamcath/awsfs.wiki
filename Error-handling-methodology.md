@@ -7,7 +7,7 @@ Error handling in the CLI is straightforward and follows CLI conventions: log er
 
 The FUSE entrypoints are more interesting. If you let an exception bubble out of your `Operations` methods, the filesystem call will return zero with no results. I suspect this can lead to downstream memory errors, as the caller thinks the function succeeded but we never actually populated any results. In any case, that's bad. So here are the rules:
 
-1. Exceptions never bubble out of `AwsOps`. This is enforced by `AwsOps.__call__`, which wraps every operation.
+1. Exceptions never bubble out of `AwsOps`. This is enforced by `AwsOps.__call__()`, which wraps every operation.
 1. Operations can handle their own errors and raise `FuseOSError`. You may also want to log the details.
 1. Because boto's error handling is such a mess, we have handled many common errors within this wrapper. If you are writing an operation and you can see that `awsfs.to_fuse_ex()` then you can let the raw error bubble out of your operation.
 1. If the wrapper doesn't know what to do, it crashes `awsfs` with `os.abort()`, which unmounts the filesystem and should create a core dump for later debugging.
