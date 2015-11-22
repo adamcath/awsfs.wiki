@@ -11,7 +11,7 @@ The FUSE entrypoints are more interesting. If you let an exception bubble out of
 1. Operations can handle their own errors and then raise `FuseOSError(errno)`. You may also want to log the details.
 1. Because boto's error handling is such a mess, we have handled many common errors within the wrapper. If you are writing an operation and you can see that `awsfs.to_fuse_ex()` will correctly handle your error then you can let the raw error bubble out of your operation (and _test it_).
 1. If the wrapper doesn't know what to do, it crashes `awsfs` with `os.abort()`, which unmounts the filesystem and creates a core dump for later debugging (provided the system has `ulimit -c` set to a high value, which is enragingly not the default on OS X).
-1. Even if you let the wrapper handle your errors, you still have to make sure that failures are atomic.
+1. Even if you let the wrapper handle your errors, you still have to consider the transactional semantics of an operation (e.g. failure should probably be atomic).
 
 Conventions for log level:
 
