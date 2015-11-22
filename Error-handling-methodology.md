@@ -5,7 +5,7 @@ The main entry points to awsfs are:
 
 Error handling in the CLI is straightforwards: log errors to stderr and return non-zero. Fail early so the user knows what's going on.
 
-The FUSE entrypoints are more interesting. If you let an exception bubble out of your FUSE operations, the filesystem call will return zero with no results. I suspect this can lead to downstream memory errors, as the caller thinks the function succeeded but we never actually populated any results. In any case, that's bad. So here are the rules:
+The FUSE entrypoints are more interesting. If you let an exception bubble out of your FUSE operations, the filesystem call will return zero (!) but with no results. I suspect this can lead to downstream memory errors, as the caller thinks the function succeeded but we never actually populated any results. In any case, that's bad. So here are the rules:
 
 1. Exceptions never bubble out of `AwsOps`. This is enforced by `AwsOps.__call__()`, which wraps every operation.
 1. Operations can handle their own errors and raise `FuseOSError`. You may also want to log the details.
