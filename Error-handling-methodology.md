@@ -9,7 +9,7 @@ The FUSE entrypoints are more interesting. If you let an exception bubble out of
 
 1. Exceptions never bubble out of `AwsOps`. This is enforced by `AwsOps.__call__()`, which wraps every operation in a `try/except`.
 1. Operations can handle their own errors and then raise `FuseOSError(errno)`. You may also want to log the details.
-1. Because boto's error handling is such a mess, we have handled many common errors within this wrapper. If you are writing an operation and you can see that `awsfs.to_fuse_ex()` then you can let the raw error bubble out of your operation.
+1. Because boto's error handling is such a mess, we have handled many common errors within the wrapper. If you are writing an operation and you can see that `awsfs.to_fuse_ex()` then you can let the raw error bubble out of your operation.
 1. If the wrapper doesn't know what to do, it crashes `awsfs` with `os.abort()`, which unmounts the filesystem and should create a core dump for later debugging.
 1. Even if you let the wrapper handle your errors, you still have to make sure that you implement atomic failure for writes.
 
